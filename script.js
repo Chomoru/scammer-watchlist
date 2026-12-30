@@ -4,6 +4,7 @@ const resultCount = document.querySelector('#result-count');
 const emptyState = document.querySelector('#empty-state');
 const loadError = document.querySelector('#load-error');
 const copyStatus = document.querySelector('#copy-status');
+const sharedEvidenceUrl = 'https://drive.google.com/drive/folders/1LkmGsHFNjP7xHRcSt-FR1oOzABYQqDJS?usp=sharing';
 let entries = [];
 
 function makeField(label, value, className = '') {
@@ -19,9 +20,21 @@ function makeField(label, value, className = '') {
   return { field, fieldValue };
 }
 
+function makeEvidenceLink(href, text) {
+  const link = document.createElement('a');
+  link.className = 'proof-link';
+  link.href = href;
+  link.target = '_blank';
+  link.rel = 'noopener noreferrer';
+  link.textContent = text;
+  return link;
+}
+
 function renderEntry(entry) {
-  const card = document.createElement('article');
+  const card = document.createElement('details');
   card.className = 'entry';
+  const summary = document.createElement('summary');
+  summary.className = 'entry-summary';
   const top = document.createElement('div');
   top.className = 'entry-top';
   const username = document.createElement('div');
@@ -33,14 +46,11 @@ function renderEntry(entry) {
   const name = document.createElement('span');
   name.textContent = entry.discord_username;
   username.append(avatar, name);
-  top.append(username);
-
-  if (entry.is_placeholder) {
-    const exampleTag = document.createElement('span');
-    exampleTag.className = 'example-tag';
-    exampleTag.textContent = 'EXAMPLE ONLY';
-    top.append(exampleTag);
-  }
+  const openLabel = document.createElement('span');
+  openLabel.className = 'example-tag';
+  openLabel.textContent = 'VIEW REPORT';
+  top.append(username, openLabel);
+  summary.append(top);
 
   const fields = document.createElement('div');
   fields.className = 'entry-fields';
@@ -67,19 +77,28 @@ function renderEntry(entry) {
   });
   idRow.append(idText, copyButton);
   discord.fieldValue.append(idRow);
-  fields.append(discord.field, makeField('Roblox username', entry.roblox_username).field, makeField('Date added', entry.date_added).field, makeField('Reason / note', entry.reason, 'reason').field);
-  card.append(top, fields);
+  fields.append(discord.field, makeField('Roblox username', entry.roblox_username).field, makeField('Date added', entry.date_added).field, makeField('Report details', entry.reason, 'reason').field);
 
-  if (entry.proof_folder) {
-    const proofLink = document.createElement('a');
-    proofLink.className = 'proof-link';
-    proofLink.href = `https://github.com/Chomoru/scammer-watchlist/tree/main/${entry.proof_folder}`;
-    proofLink.target = '_blank';
-    proofLink.rel = 'noopener noreferrer';
-    proofLink.textContent = 'Open proof folder';
-    card.append(proofLink);
+  const evidence = document.createElement('section');
+  evidence.className = 'entry-evidence';
+  const evidenceHeading = document.createElement('h3');
+  evidenceHeading.textContent = 'Evidence';
+  const evidenceNote = document.createElement('p');
+  evidenceNote.className = 'evidence-note';
+  evidence.append(evidenceHeading, evidenceNote);
+
+  if (entry.proof_url) {
+    evidenceNote.textContent = 'A report-specific evidence link was supplied. Review its contents and context independently.';
+    evidence.append(makeEvidenceLink(entry.proof_url, 'Open report evidence'));
+  } else if (entry.proof_folder) {
+    evidenceNote.textContent = 'A report-specific proof folder is linked. Review its contents and context independently.';
+    evidence.append(makeEvidenceLink(`https://github.com/Chomoru/scammer-watchlist/tree/main/${entry.proof_folder}`, 'Open report proof folder'));
+  } else {
+    evidenceNote.textContent = 'No report-specific evidence has been linked or matched to this entry. The shared archive is not verified for this account.';
+    evidence.append(makeEvidenceLink(sharedEvidenceUrl, 'Open shared evidence archive'));
   }
 
+  card.append(summary, fields, evidence);
   return card;
 }
 
@@ -106,8 +125,14 @@ fetch('scammers.json')
     return response.json();
   })
   .then((data) => {
-    if (!Array.isArray(data) || data.some((entry) => !entry || ['discord_username', 'discord_id', 'roblox_username', 'reason', 'date_added'].some((key) => typeof entry[key] !== 'string') || (entry.proof_folder !== undefined && (typeof entry.proof_folder !== 'string' || !/^proofs\/[a-z0-9]+(?:-[a-z0-9]+)*$/.test(entry.proof_folder))))) {
-      throw new Error('scammers.json must contain the required string fields and an optional valid proof_folder path.');
+    const validEntry = (entry) => {
+      if (!entry || ['discord_username', 'discord_id', 'roblox_username', 'reason', 'date_added'].some((key) => typeof entry[key] !== 'string')) return false;
+      if (entry.proof_folder !== undefined && (typeof entry.proof_folder !== 'string' || !/^proofs\/[a-z0-9]+(?:-[a-z0-9]+)*$/.test(entry.proof_folder))) return false;
+      if (entry.proof_url !== undefined && (typeof entry.proof_url !== 'string' || !/^https:\/\//i.test(entry.proof_url))) return false;
+      return true;
+    };
+    if (!Array.isArray(data) || data.some((entry) => !validEntry(entry))) {
+      throw new Error('scammers.json contains an invalid entry or evidence link.');
     }
     entries = data;
     entriesElement.setAttribute('aria-busy', 'false');
