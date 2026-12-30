@@ -5,6 +5,7 @@
     "roblox_username": "ExampleRobloxUser1",
     "reason": "Placeholder only — replace with a verified, factual note.",
     "date_added": "2025-01-01",
+    "proof_folder": "proofs/example-discord-user-1",
     "is_placeholder": true
   },
   {
@@ -13,6 +14,7 @@
     "roblox_username": "ExampleRobloxUser2",
     "reason": "Placeholder only — replace with a verified, factual note.",
     "date_added": "2025-01-02",
+    "proof_folder": "proofs/example-discord-user-2",
     "is_placeholder": true
   },
   {
@@ -21,6 +23,7 @@
     "roblox_username": "ExampleRobloxUser3",
     "reason": "Placeholder only — replace with a verified, factual note.",
     "date_added": "2025-01-03",
+    "proof_folder": "proofs/example-discord-user-3",
     "is_placeholder": true
   }
 ]

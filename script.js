@@ -69,6 +69,17 @@ function renderEntry(entry) {
   discord.fieldValue.append(idRow);
   fields.append(discord.field, makeField('Roblox username', entry.roblox_username).field, makeField('Date added', entry.date_added).field, makeField('Reason / note', entry.reason, 'reason').field);
   card.append(top, fields);
+
+  if (entry.proof_folder) {
+    const proofLink = document.createElement('a');
+    proofLink.className = 'proof-link';
+    proofLink.href = `https://github.com/Chomoru/scammer-watchlist/tree/main/${entry.proof_folder}`;
+    proofLink.target = '_blank';
+    proofLink.rel = 'noopener noreferrer';
+    proofLink.textContent = 'Open proof folder';
+    card.append(proofLink);
+  }
+
   return card;
 }
 
@@ -95,8 +106,8 @@ fetch('scammers.json')
     return response.json();
   })
   .then((data) => {
-    if (!Array.isArray(data) || data.some((entry) => !entry || ['discord_username', 'discord_id', 'roblox_username', 'reason', 'date_added'].some((key) => typeof entry[key] !== 'string'))) {
-      throw new Error('scammers.json must contain an array of entries with the required string fields.');
+    if (!Array.isArray(data) || data.some((entry) => !entry || ['discord_username', 'discord_id', 'roblox_username', 'reason', 'date_added'].some((key) => typeof entry[key] !== 'string') || (entry.proof_folder !== undefined && (typeof entry.proof_folder !== 'string' || !/^proofs\/[a-z0-9]+(?:-[a-z0-9]+)*$/.test(entry.proof_folder))))) {
+      throw new Error('scammers.json must contain the required string fields and an optional valid proof_folder path.');
     }
     entries = data;
     entriesElement.setAttribute('aria-busy', 'false');

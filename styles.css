@@ -58,6 +58,8 @@ h2 { margin: 0; font-size: 20px; letter-spacing: -.03em; }
 .copy-btn svg { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 1.7; }
 .reason { grid-column: 1 / -1; padding-top: 12px; border-top: 1px solid #292a31; }
 .reason .field-value { color: #aeb0b8; line-height: 1.5; }
+.proof-link { display: inline-flex; align-items: center; margin-top: 14px; padding: 7px 10px; border: 1px solid #394331; border-radius: 5px; color: var(--accent); font-size: 11px; font-weight: 600; }
+.proof-link:hover, .proof-link:focus-visible { background: #c5f36b12; border-color: #71864c; outline: none; }
 .empty-state, .load-error { padding: 42px 18px; border: 1px dashed #353740; border-radius: 8px; text-align: center; color: var(--muted); }
 .empty-icon { font-size: 29px; color: #6b6d76; }
 .empty-state h3 { margin: 7px 0; color: #d8d9de; font-size: 15px; }
