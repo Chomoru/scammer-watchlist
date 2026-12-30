@@ -1,23 +1,21 @@
-# Discord & Roblox Community Watchlist
+# Community Account Reports
 
-A static, searchable directory built with HTML, CSS, and vanilla JavaScript. No build step or backend is needed. The list comes from `scammers.json`; each entry can link to its own evidence folder in this repository.
+A static, searchable directory built with HTML, CSS, and vanilla JavaScript. No build step or backend is needed. The report list is stored in `scammers.json`.
 
-> **Examples only:** the included accounts are fictional placeholders, not reports about real people. Replace them only with carefully verified, factual information and evidence you have permission to publish. A listing is not proof of wrongdoing. Do not publish private or identifying information, and provide a way to correct mistakes.
+> **Important:** Entries are user-submitted allegations, not verified findings. The listed names may be inaccurate, reused, or outdated. Do not treat a listing as proof of wrongdoing, harass or target anyone, or publish private information. Verify claims independently and use official platform reporting tools.
 
-## Open the watchlist
+## Open the website
 
-- **[Open the watchlist website](https://chomoru.github.io/scammer-watchlist/)** — the page has a search bar for Discord names, Discord IDs, Roblox usernames, and notes. If it is not published yet, follow the Pages setup below.
-- [Browse this repository](https://github.com/Chomoru/scammer-watchlist) to read the instructions, edit the list, and view proof folders.
-
-On the website, type in the search bar to narrow the list. Select **Open proof folder** on an entry to view the files for that report in GitHub. Use **Copy** beside a Discord ID to copy the stable numeric ID; verify IDs directly in Discord.
+- **[Open the report directory](https://chomoru.github.io/scammer-watchlist/)** — search submitted handles and account names.
+- [Browse this repository](https://github.com/Chomoru/scammer-watchlist) to read the instructions and edit the list.
+- [Open the owner-provided shared evidence folder](https://drive.google.com/drive/folders/1LkmGsHFNjP7xHRcSt-FR1oOzABYQqDJS?usp=sharing). Its contents and any association between files and individual reports have not been independently verified.
 
 ## Repository map
 
-- `index.html` — page structure.
+- `index.html` — page structure and the shared evidence-folder link.
 - `styles.css` — dark theme and responsive layout.
-- `script.js` — loads the JSON data, filters search results, and creates the proof-folder links.
-- `scammers.json` — the accounts shown on the website. Edit this file to add, change, or remove entries.
-- `proofs/` — one folder per entry. Put that entry's permitted evidence in its folder; the site links to the matching GitHub folder.
+- `script.js` — loads the report JSON and filters the entries.
+- `scammers.json` — the submitted account names shown on the website. Despite the legacy filename, it contains unverified reports, not verified findings.
 
 ## Publish with GitHub Pages
 
@@ -25,31 +23,25 @@ On the website, type in the search bar to narrow the list. Select **Open proof f
 2. In **Code and automation**, select **Pages**.
 3. Under **Build and deployment**, choose **Deploy from a branch**.
 4. Select the `main` branch and `/(root)` folder, then click **Save**.
-5. Wait for deployment. The Pages screen shows the published URL. The link above uses the usual project-site URL.
+5. Wait for deployment. The Pages screen shows the published URL.
 
-After changes are committed to `main`, Pages automatically publishes the updated site. It may take a few minutes.
+After the changes are merged to `main`, Pages publishes the updated site. It may take a few minutes.
 
-## Add an entry and its proof folder
+## Add a report
 
-1. In `proofs/`, create a folder using a lowercase, hyphenated slug, such as `proofs/example-new-account/`. Add that account's evidence files there. GitHub can display common image and video files; you can also include a short `README.md` explaining the files and context. Only upload evidence you have reviewed and have permission to share. Redact private details and avoid exposing unrelated people.
-2. Edit `scammers.json`. Add one object inside the top-level array, using the same folder path in `proof_folder`:
+Each object in `scammers.json` uses the existing site fields:
 
-   ```json
-   {
-     "discord_username": "discord-name",
-     "discord_id": "123456789012345678",
-     "roblox_username": "roblox-name",
-     "reason": "Short, factual summary of the report.",
-     "date_added": "2026-12-30",
-     "proof_folder": "proofs/example-new-account",
-     "is_placeholder": false
-   }
-   ```
+```json
+{
+  "discord_username": "@submitted-handle",
+  "discord_id": "Not provided",
+  "roblox_username": "Name supplied by reporter",
+  "reason": "Unverified community-submitted allegation. This site has not independently reviewed the claim or matched any evidence file to this account.",
+  "date_added": "Not provided"
+}
+```
 
-3. Keep commas between array items, but do not put one after the final item. Check that the Discord ID is correct and that the proof folder path matches exactly. `proof_folder` must use `proofs/` followed by a lowercase letters/numbers/hyphens slug. The website builds a link to that folder on GitHub.
-4. Commit both the JSON entry and the evidence files. After deployment, search for the entry and select **Open proof folder** to check the link.
-
-Every entry needs string values for `discord_username`, `discord_id`, `roblox_username`, `reason`, and `date_added` (use `YYYY-MM-DD`). `proof_folder` is optional, but add it if the entry should have a folder link. Set `is_placeholder: true` for examples to display the **EXAMPLE ONLY** label; omit it or set it to `false` for actual entries.
+Use `Not provided` rather than guessing an ID or date. Keep the report factual and concise, review evidence before associating it with a person, and share only material you have permission to publish. Remove private and unrelated information. The website links to the shared archive but does not claim that any file corresponds to a particular report.
 
 ## Preview locally
 
