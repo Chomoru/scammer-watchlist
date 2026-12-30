@@ -4,43 +4,43 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#101114">
-  <meta name="description" content="Search community-submitted account reports. Listings are not independently verified.">
-  <title>Community Account Reports</title>
+  <meta name="description" content="Owner-maintained directory of account reports with transparent evidence links.">
+  <title>Account Watchlist</title>
   <link rel="stylesheet" href="styles.css">
   <style>.entry-fields > div:first-child { display: none; }</style>
   <script src="script.js" defer></script>
 </head>
 <body>
   <header class="topbar">
-    <a class="brand" href="./" aria-label="Community Account Reports home"><span class="brand-mark" aria-hidden="true">R</span> COMMUNITY ACCOUNT REPORTS</a>
-    <span class="topbar-note">USER-SUBMITTED · NOT VERIFIED</span>
+    <a class="brand" href="./" aria-label="Account Watchlist home"><span class="brand-mark" aria-hidden="true">W</span> ACCOUNT WATCHLIST</a>
+    <span class="topbar-note">OWNER-MAINTAINED DIRECTORY</span>
   </header>
 
   <main class="page-shell">
     <section class="intro" aria-labelledby="page-title">
-      <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span> COMMUNITY SUBMISSIONS · VERIFY INDEPENDENTLY</p>
-      <h1 id="page-title">Account<br><span>Reports</span></h1>
-      <p class="lede">Search names and handles included in community-submitted reports. Names may be inaccurate, reused, or outdated. A listing is not a finding of wrongdoing.</p>
+      <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span> REPORTED ACCOUNTS · REVIEW EVIDENCE</p>
+      <h1 id="page-title">Account<br><span>Watchlist</span></h1>
+      <p class="lede">Search owner-maintained account reports. Select an entry to review its details and available evidence links. An entry is not an official finding or proof of wrongdoing.</p>
 
       <label class="search-box" for="search-input">
         <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 4.5 4.5"></path></svg>
         <input id="search-input" type="search" placeholder="Search submitted handles or names..." autocomplete="off" spellcheck="false">
         <kbd>/</kbd>
       </label>
-      <div class="results-line"><span id="result-count" aria-live="polite">Loading reports...</span><span class="result-caption">Search updates as you type</span></div>
+      <div class="results-line"><span id="result-count" aria-live="polite">Loading entries...</span><span class="result-caption">Search updates as you type</span></div>
     </section>
 
     <section class="list-section" aria-labelledby="list-heading">
-      <div class="section-heading"><div><p class="eyebrow">DIRECTORY</p><h2 id="list-heading">Submitted reports</h2></div><span class="list-label">UNVERIFIED</span></div>
+      <div class="section-heading"><div><p class="eyebrow">DIRECTORY</p><h2 id="list-heading">Reported accounts</h2></div><span class="list-label">REVIEW EACH REPORT</span></div>
       <div id="entries" class="entries" aria-live="polite" aria-busy="true"></div>
-      <div id="empty-state" class="empty-state" hidden><span class="empty-icon" aria-hidden="true">⌕</span><h3>No matching reports</h3><p>Try a different submitted handle or account name.</p></div>
-      <div id="load-error" class="load-error" role="alert" hidden><strong>Reports could not be loaded.</strong><span>Check that <code>scammers.json</code> exists and contains valid report data, then refresh.</span></div>
+      <div id="empty-state" class="empty-state" hidden><span class="empty-icon" aria-hidden="true">⌕</span><h3>No matching accounts</h3><p>Try a different submitted handle or account name.</p></div>
+      <div id="load-error" class="load-error" role="alert" hidden><strong>Entries could not be loaded.</strong><span>Check that <code>scammers.json</code> exists and contains valid report data, then refresh.</span></div>
     </section>
 
-    <aside class="notice"><span class="notice-icon" aria-hidden="true">!</span><p><strong>These are unverified submissions, not proven facts.</strong> <a class="proof-link" href="https://drive.google.com/drive/folders/1LkmGsHFNjP7xHRcSt-FR1oOzABYQqDJS?usp=sharing" target="_blank" rel="noopener noreferrer">Open the owner-provided shared evidence folder</a>. The folder was not accessible for review while this directory was prepared, so files have not been matched to individual reports. Verify independently, avoid targeting listed accounts, and use official platform reporting tools.</p></aside>
+    <aside class="notice"><span class="notice-icon" aria-hidden="true">!</span><p><strong>Owner-maintained does not mean independently verified.</strong> Claims remain reports unless reliable, report-specific evidence has been reviewed. <a class="proof-link" href="https://drive.google.com/drive/folders/1LkmGsHFNjP7xHRcSt-FR1oOzABYQqDJS?usp=sharing" target="_blank" rel="noopener noreferrer">Open shared evidence archive</a>. Its files have not been matched to individual entries. Do not target listed accounts; verify independently and use official platform reporting tools.</p></aside>
   </main>
 
-  <footer><span>COMMUNITY ACCOUNT REPORTS <span class="footer-dot">·</span> STATIC DIRECTORY</span><span>Data is loaded from <code>scammers.json</code></span></footer>
+  <footer><span>ACCOUNT WATCHLIST <span class="footer-dot">·</span> OWNER-MAINTAINED</span><span>Data is loaded from <code>scammers.json</code></span></footer>
   <div id="copy-status" class="sr-only" role="status" aria-live="polite"></div>
 </body>
 </html>
