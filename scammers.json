@@ -1,0 +1,26 @@
+[
+  {
+    "discord_username": "example_discord_user_1",
+    "discord_id": "000000000000000001",
+    "roblox_username": "ExampleRobloxUser1",
+    "reason": "Placeholder only — replace with a verified, factual note.",
+    "date_added": "2025-01-01",
+    "is_placeholder": true
+  },
+  {
+    "discord_username": "example_discord_user_2",
+    "discord_id": "000000000000000002",
+    "roblox_username": "ExampleRobloxUser2",
+    "reason": "Placeholder only — replace with a verified, factual note.",
+    "date_added": "2025-01-02",
+    "is_placeholder": true
+  },
+  {
+    "discord_username": "example_discord_user_3",
+    "discord_id": "000000000000000003",
+    "roblox_username": "ExampleRobloxUser3",
+    "reason": "Placeholder only — replace with a verified, factual note.",
+    "date_added": "2025-01-03",
+    "is_placeholder": true
+  }
+]
